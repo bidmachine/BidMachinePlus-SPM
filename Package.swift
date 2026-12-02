@@ -4,32 +4,32 @@ import PackageDescription
 
 let package = Package(
     name: "BidMachinePlus",
-    platforms: [.iOS(.v13)],
+    platforms: [.iOS(.v15)],
     products: [
         .library(name: "BidMachinePlus", targets: ["BidMachinePlusTarget"]),
         .library(name: "MediationAdapterAPI", targets: ["MediationAdapterAPI"])
     ],
     dependencies: [
-        .package(url: "https://github.com/bidmachine/BidMachine-SPM.git", exact: "3.8.2"),
-        .package(url: "https://github.com/bidmachine/OMSDK-Appodeal-iOS-Package", exact: "1.6.3")
+        .package(url: "https://github.com/bidmachine/BidMachine-SPM.git", exact: "4.0.0"),
+        .package(url: "https://github.com/bidmachine/OMSDK-Bidmachine-iOS-Package", exact: "1.6.11")
     ],
     targets: [
         .binaryTarget(
             name: "BidMachinePlus",
-            url: "https://bidmachine-ios.s3.amazonaws.com/BidMachinePlus/0.2.1/package/BidMachinePlus.xcframework.zip",
-            checksum: "331dbb4ec3745df511d597e71e02cfeb5ba0ebba85402a53c883fb7115d20f66"
+            url: "https://bidmachine-ios.s3.amazonaws.com/BidMachinePlus/0.3.0/package/BidMachinePlus.xcframework.zip",
+            checksum: "4981cc4fe134fc20c969d0b336589c39d121173fa3a7191f6b2e60e1ee536ba1"
         ),
         .binaryTarget(
             name: "MediationAdapterAPI",
-            url: "https://bidmachine-ios.s3.amazonaws.com/BidMachinePlus/0.2.1/package/MediationAdapterAPI.xcframework.zip",
-            checksum: "bda4c2e9d141cf9cc17bb1caacbb1b793321ca5e351cc6f80ef8725172633fef"
+            url: "https://bidmachine-ios.s3.amazonaws.com/BidMachinePlus/0.3.0/package/MediationAdapterAPI.xcframework.zip",
+            checksum: "a2426ca9d8493c9af48413339a97f72e991c1b0986fa6c79830e33a7d2fdf7fb"
         ),
         .target(
             name: "BidMachinePlusTarget",
             dependencies: [
                 "BidMachinePlus",
                 .product(name: "BidMachine", package: "BidMachine-SPM"),
-                .product(name: "OMSDK_Appodeal", package: "OMSDK-Appodeal-iOS-Package"),
+                .product(name: "OMSDK_Bidmachine", package: "OMSDK-Bidmachine-iOS-Package"),
                 "MediationAdapterAPI"
             ],
             path: "Sources/BidMachinePlusTarget",

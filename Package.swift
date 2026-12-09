@@ -9,27 +9,21 @@ let package = Package(
         .library(name: "BidMachinePlus", targets: ["BidMachinePlusTarget"]),
         .library(name: "MediationAdapterAPI", targets: ["MediationAdapterAPI"])
     ],
-    dependencies: [
-        .package(url: "https://github.com/bidmachine/BidMachine-SPM.git", exact: "4.0.0"),
-        .package(url: "https://github.com/bidmachine/OMSDK-Bidmachine-iOS-Package", exact: "1.6.11")
-    ],
     targets: [
         .binaryTarget(
             name: "BidMachinePlus",
-            url: "https://bidmachine-ios.s3.amazonaws.com/BidMachinePlus/0.3.0/package/BidMachinePlus.xcframework.zip",
-            checksum: "4981cc4fe134fc20c969d0b336589c39d121173fa3a7191f6b2e60e1ee536ba1"
+            url: "https://bidmachine-ios.s3.amazonaws.com/BidMachinePlus/0.4.0-beta.1/package/BidMachinePlus.xcframework.zip",
+            checksum: "12a87cbcf51fb15c66aa098135732c3732ee5d9de6c04a60b1515835fc576fb2"
         ),
         .binaryTarget(
             name: "MediationAdapterAPI",
-            url: "https://bidmachine-ios.s3.amazonaws.com/BidMachinePlus/0.3.0/package/MediationAdapterAPI.xcframework.zip",
-            checksum: "a2426ca9d8493c9af48413339a97f72e991c1b0986fa6c79830e33a7d2fdf7fb"
+            url: "https://bidmachine-ios.s3.amazonaws.com/BidMachinePlus/0.4.0-beta.1/package/MediationAdapterAPI.xcframework.zip",
+            checksum: "bb354817e51638d07b83274d3596abeefa985ffc417de2543b140c691c993bad"
         ),
         .target(
             name: "BidMachinePlusTarget",
             dependencies: [
                 "BidMachinePlus",
-                .product(name: "BidMachine", package: "BidMachine-SPM"),
-                .product(name: "OMSDK_Bidmachine", package: "OMSDK-Bidmachine-iOS-Package"),
                 "MediationAdapterAPI"
             ],
             path: "Sources/BidMachinePlusTarget",
